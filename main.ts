@@ -12,8 +12,8 @@
 // coin, one buy per position, ENTRY_SOL at most, capped by the harness's 1%-of-real-reserve
 // size limit.
 //
-// Exit: the whole position goes on the first of a STOP_LOSS drop against cost, a TRAIL_DROP
-// fall from the peak once the peak cleared TRAIL_ARM above cost, or MAX_HOLD slots held.
+// Exit: the whole position goes on the first of a 10% stop loss against cost, a 40% fall
+// from the peak once the peak cleared 5% above cost, or 600 slots held.
 // A curve that completes is closed by the replay itself.
 //
 // Guardrail pacer: the entry needs round trips of at least 0.01 SOL on 20+ distinct coins.
@@ -50,8 +50,8 @@ const ENTRY_SOL = 0.08; // SOL per position (one buy, no adds)
 const MIN_BUY_SOL = 0.01; // smallest buy worth sending
 const BUY_SLIPPAGE_BPS = 1500; // buys refuse a fill >15% worse than decision
 const SELL_SLIPPAGE_BPS = 10_000; // sells always go out wide open
-const STOP_LOSS = 0.12; // exit when close value falls this far under cost
-const TRAIL_DROP = 0.3; // exit when close value falls this far under its peak
+const STOP_LOSS = 0.1; // exit when close value falls this far under cost
+const TRAIL_DROP = 0.4; // exit when close value falls this far under its peak
 const TRAIL_ARM = 0.05; // trailing stop arms once value clears cost * (1 + this)
 const MAX_HOLD_SLOTS = 600; // exit after this many slots held
 const COOLDOWN_SLOTS = 200; // slots to wait after an exit before re-entering a coin
